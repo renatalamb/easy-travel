@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security6">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados da Pesquisa de Hotéis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}" />
+</head>
+<body>
+
+<div th:replace="~{fragments/_header :: header}"></div>
+
+<main class="container mt-5">
+    <h1 class="mb-4">Hotéis Disponíveis</h1>
+
+    <div class="row" th:if="${hotelOffers != null and not #lists.isEmpty(hotelOffers.data)}">
+        <div class="col-md-4 mb-4" th:each="hotelOffer : ${hotelOffers.data}">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title" th:text="${hotelOffer.hotel.name}">Nome do Hotel</h5>
+                    <p class="card-text text-muted" th:text="${'ID do Hotel: ' + hotelOffer.hotel.hotelId}">ID do Hotel</p>
+
+                    <div th:if="${!#lists.isEmpty(hotelOffer.offers)}" class="mt-auto">
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-0">Preço Total</p>
+                                <h4 class="fw-bold" th:text="${hotelOffer.offers[0].price.currency + ' ' + hotelOffer.offers[0].price.total}">€250.00</h4>
+                            </div>
+                            <a th:href="@{/hotel-details(offerId=${hotelOffer.offers[0].id},
+                           checkInDate=${checkInDate},
+                           checkOutDate=${checkOutDate})}"
+                               class="btn btn-primary">Ver Detalhes</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
